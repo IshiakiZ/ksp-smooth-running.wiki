@@ -92,6 +92,19 @@ beside the capsule and each carried on by up to 41 m a frame, the gap between th
 from frame to frame, the kerbal flown or the capsule. A rocket's flames, its smoke and the lamps on its engines stay at
 their nozzles. It costs 0.46 ms a frame for a craft of 230 parts in orbit, and nothing for one standing still.
 
+## The camera behind a kerbal (0.3.2, 2026-10-25)
+
+**Found on Windows:** after a switch to a pilot holding a plane's ladder, the whole view tilted for a frame or two every 0.1 to
+0.16 s (the horizon up to the right, the plane jumping), and went on so while the pilot only held on. With "Each frame at its
+own moment" off, none; with the blending or Steady Camera off, still there. **The cause:** the camera's pivot hangs from a
+kerbal's part, so it was carried as one of the part's models, turn and all, in every view (the carrying means to turn the
+camera with a craft only in the locked view); and a kerbal on a ladder has a turning the game gives its body and it never
+makes, carried over up to a fiftieth of a second: a kick each time the frames and the physics steps fell out of step (56
+frames a second against 50 steps). **The fix:** the pivot is left to the pivot's own carrying, moved with the craft and turned
+only in the locked view. **After:** on Windows no kicks in three films of the pilot on the ladder, the picture as still as with
+the carrying off, and the switches filmed again without a flicker, flash or jump; on the Mac the pilot on the ladder filmed
+twice and walking once, every frame: no flicker, jump or jitter.
+
 ## Frame blending (0.3.0, 2026-10-18)
 
 **Asked for** (the owner, 2026-10-11: "If your computer runs at, say, 10 FPS, it'll blend the frames together as well as
