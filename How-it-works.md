@@ -245,6 +245,20 @@ In the Keystone window (the keystone button on the game's toolbar, or Alt-K; Opt
 switch for each fix, and what each has done in this game (extra terrain updates ended, clean-ups left out, handlers
 taken off, warps with the terrain spread over frames, launches' second building of the terrain left out).
 
+With Keystone 0.11.0 the page has a Simple view (the switches and the shutter) and an Advanced one, which adds four finer
+details (with an older Keystone they are on the page with the rest). Each as installed is the fix as it was before them:
+
+* **Its share of a frame** (8 ms): under time warp, how much of a frame a world's terrain may take building the ground it
+  needs, the rest going on in the frames after, 2 to 50 ms. Less: smoother frames, the far ground built later. The game's
+  own is 100 ms, and a world's own is never raised by it.
+* **And for so long after a warp** (5 s): how long after time warp ends the terrain keeps that share, while the craft is
+  more than 10 km up, 0 to 30 s.
+* **Frame blending: looks along the way** (12): how many looks along the way each pixel moved the blending takes at the
+  most, 2 to 16 (as many as a smear needs, one for every two and a half pixels of it). More: smoother long smears; each look
+  is two reads of the picture.
+* **Frame blending: longest smear** (0.10): how long a smear may be, as a share of the picture's height, 0.02 to 0.3: what
+  whips across the view is blended no further than this.
+
 ## Limits
 
 * Eight fixes so far. The rest of the measured frame is the game's own physics and drawing, and each further fix waits
